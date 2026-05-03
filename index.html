@@ -34,7 +34,7 @@
   </nav>
 
   <!-- COVER -->
-  <div class="cover">
+  <div class="cover" id="section-cover">
     <div class="cover-relevance-bar">
       <div class="relevance-dot"></div>
       <div class="relevance-text" data-i18n-html="cover.relevance"></div>
@@ -51,7 +51,7 @@
           <span style="color:var(--blue)" data-i18n="cover.title.en.accent">Diffusion</span><br>
           <span data-i18n="cover.title.en.line2">of Power</span>
         </div>
-        <div class="cover-subtitle" data-i18n="cover.subtitle"></div>
+        <div class="cover-subtitle" data-i18n-html="cover.subtitle"></div>
         <div class="cover-meta-row">
           <div class="cover-meta-item">
             <div class="cover-meta-label" data-i18n="cover.meta.published">Published</div>
@@ -87,7 +87,7 @@
   </div>
 
   <!-- THE WORK -->
-  <div class="the-work">
+  <div class="the-work" id="section-work">
     <div class="the-work-inner">
       <div class="work-col">
         <div class="work-section-label" data-i18n="work.label.abstract">Abstract</div>
@@ -123,7 +123,7 @@
   </div>
 
   <!-- DIMENSIONS -->
-  <div class="dimensions">
+  <div class="dimensions" id="section-dimensions">
     <div class="dims-header">
       <div class="dims-overline" data-i18n="dims.overline">The Original Contribution</div>
       <div class="dims-title">
@@ -159,7 +159,7 @@
   </div>
 
   <!-- DOWNLOAD -->
-  <div class="download-section">
+  <div class="download-section" id="section-download">
     <div class="dl-header">
       <span class="dl-title" data-i18n="dl.title">Full Paper</span>
       <span class="dl-subtitle" data-i18n="dl.subtitle">Available in two languages</span>
@@ -195,7 +195,7 @@
   </div>
 
   <!-- CITE -->
-  <div class="cite-section">
+  <div class="cite-section" id="section-cite">
     <div class="cite-header">
       <div class="cite-title" data-i18n="cite.title">Cite This Work</div>
       <div class="cite-sub" data-i18n="cite.sub">Select format · One-click copy</div>
@@ -271,7 +271,7 @@
   </div>
 
   <!-- AUTHOR -->
-  <div class="author-section">
+  <div class="author-section" id="section-author">
     <div class="author-inner">
       <div class="author-left">
         <div class="author-label" data-i18n="author.label">The Author</div>
@@ -326,9 +326,40 @@
 <script type="module" src="assets/js/cite.js"></script>
 <script type="module">
   import { setLanguage } from './assets/js/i18n.js';
+
   document.querySelectorAll('.nav-lang span').forEach(btn => {
     btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
   });
+
+  const NAV_MAP = {
+    'nav.link.work':       'section-work',
+    'nav.link.dimensions': 'section-dimensions',
+    'nav.link.download':   'section-download',
+    'nav.link.cite':       'section-cite',
+    'nav.link.author':     'section-author',
+  };
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const key = link.getAttribute('data-i18n');
+    const targetId = NAV_MAP[key];
+    if (!targetId) return;
+    link.style.cursor = 'pointer';
+    link.addEventListener('click', () => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const sections = Object.values(NAV_MAP).map(id => document.getElementById(id));
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const idx = sections.indexOf(entry.target);
+      if (idx === -1) return;
+      navLinks.forEach((l, i) => l.classList.toggle('active', i === idx));
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => s && observer.observe(s));
 </script>
 </body>
 </html>
