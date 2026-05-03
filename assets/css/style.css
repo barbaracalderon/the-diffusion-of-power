@@ -163,6 +163,7 @@ nav {
   color: #fff;
 }
 .nav-lang span:not(.active) { color: #bbb; }
+.nav-hamburger { display: none; }
 
 /* ══════════════════════════════════
    COVER
