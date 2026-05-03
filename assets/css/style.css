@@ -988,7 +988,8 @@ footer {
   text-transform: uppercase;
   margin-bottom: 6px;
 }
-.footer-ufsc-link {
+.footer-ufsc-link,
+.footer-ufsc-link a {
   font-family: 'Libre Baskerville', serif;
   font-size: 1.05rem;
   font-style: italic;
@@ -1013,6 +1014,32 @@ footer {
   color: #333366;
   letter-spacing: 0.1em;
   line-height: 1.8;
+}
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #333366;
+  transition: color 0.15s;
+}
+.footer-social-link:hover { color: #6666aa; }
+.footer-social-link svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.footer-social-link span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
 }
 .footer-divider {
   border: none;
@@ -1207,6 +1234,9 @@ footer {
   }
   .footer-right {
     text-align: left;
+  }
+  .footer-social {
+    align-items: flex-start;
   }
   .footer-bottom {
     flex-direction: column;

@@ -4,14 +4,16 @@ const DEFAULT_LANG = 'en';
 let currentLang = DEFAULT_LANG;
 const cache = {};
 
+const CURRENT_YEAR = String(new Date().getFullYear());
+
 function applyTranslations(t) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) el.textContent = t[key];
+    if (t[key] !== undefined) el.textContent = t[key].replaceAll('{{year}}', CURRENT_YEAR);
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.getAttribute('data-i18n-html');
-    if (t[key] !== undefined) el.innerHTML = t[key];
+    if (t[key] !== undefined) el.innerHTML = t[key].replaceAll('{{year}}', CURRENT_YEAR);
   });
   document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en-US';
   document.querySelectorAll('.nav-lang span').forEach(btn => {
