@@ -1125,4 +1125,30 @@ footer {
     font-size: 0.85rem;
   }
 
+  /* ── COVER ── */
+  .cover {
+    min-height: auto;
+  }
+  .cover-relevance-bar {
+    padding: 10px 20px;
+  }
+  .cover-body {
+    grid-template-columns: 1fr;
+  }
+  .cover-main {
+    padding: 32px 0 28px;
+    border-right: none;
+  }
+  .cover-title-en {
+    font-size: 2.4rem;
+    line-height: 1.1;
+  }
+  .cover-meta-row {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cover-sidebar {
+    border-top: 1px solid var(--rule);
+  }
+
 }
