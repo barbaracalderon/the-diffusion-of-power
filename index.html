@@ -411,6 +411,22 @@
     });
   }, { threshold: 0.3 });
   sections.forEach(s => s && observer.observe(s));
+
+  // Hamburger toggle
+  const hamburger = document.querySelector('.nav-hamburger');
+  const navInner  = document.querySelector('.nav-inner');
+  hamburger.addEventListener('click', () => {
+    const open = navInner.classList.toggle('nav-open');
+    hamburger.textContent = open ? '✕' : '☰';
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navInner.classList.remove('nav-open');
+      hamburger.textContent = '☰';
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 </body>
 </html>
