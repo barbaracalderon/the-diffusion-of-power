@@ -1101,17 +1101,22 @@ footer {
   /* ── NAV ── */
   nav {
     height: auto;
-    min-height: 64px;
   }
   .nav-inner {
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     height: auto;
-    min-height: 64px;
+    padding: 0 16px;
   }
   .nav-brand {
-    height: 64px;
     flex: 1;
+    height: auto;
+    min-height: 72px;
+    padding-right: 0;
+    border-right: none;
+    margin-right: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
   .nav-links {
     display: none;
@@ -1134,7 +1139,7 @@ footer {
     display: flex;
     align-items: center;
     order: 2;
-    height: 64px;
+    height: 72px;
     padding: 0 4px 0 16px;
     font-size: 1.3rem;
     color: var(--ink);
@@ -1163,8 +1168,9 @@ footer {
     grid-template-columns: 1fr;
   }
   .cover-main {
-    padding: 32px 0 28px;
+    padding: 32px 20px 28px;
     border-right: none;
+    margin: 0 auto;
   }
   .cover-title-en {
     font-size: 2.4rem;
@@ -1209,14 +1215,57 @@ footer {
   .dl-grid {
     grid-template-columns: 1fr;
   }
+  .dl-card {
+    padding: 16px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dl-card-action {
+    align-items: flex-start;
+  }
+  .dl-card-title {
+    font-size: 1.15rem;
+  }
+  .dl-card-meta {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
 
   /* ── CITE ── */
   .cite-block {
     flex-direction: column;
     gap: 12px;
+    overflow-x: auto;
+  }
+  .cite-text {
+    font-size: 0.75rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
   .cite-copy-btn {
     align-self: flex-start;
+  }
+  .cite-instructions {
+    padding: 12px;
+  }
+  .cite-inst-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .cite-inst-list {
+    gap: 8px;
+  }
+  .cite-inst-list li {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    padding-left: 26px;
+  }
+  .cite-inst-list li::before {
+    font-size: 0.68rem;
+  }
+  .cite-inst-list code {
+    font-size: 0.75rem;
   }
 
   /* ── AUTHOR ── */
