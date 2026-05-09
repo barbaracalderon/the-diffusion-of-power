@@ -43,7 +43,7 @@ body {
 .site-wrapper {
   width: 100%;
   margin: 0;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* ── MAX-WIDTH CONTENT CONTAINER ── */
@@ -77,6 +77,9 @@ body {
    NAV
 ══════════════════════════════════ */
 nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--white);
   border-bottom: 2px solid var(--ink);
   height: 64px;
