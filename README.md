@@ -2,7 +2,7 @@
 
 ![Website cover section](assets/images/cover.png)
 
-A bilingual academic paper showcase site for *The Diffusion of Power in International Political Economy*, a 2018 paper by Barbara Calderon (UFSC, Brazil).
+A bilingual academic paper showcase site for *The Tor Network and Non-state Actors: an analysis of the diffusion of power in three dimensions*, a 2018 dissertation by Barbara Calderon (UFSC, Brazil).
 
 [🇧🇷 Leia em Português](README.pt-br.md)
 

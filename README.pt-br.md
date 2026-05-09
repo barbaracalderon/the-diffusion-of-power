@@ -3,7 +3,7 @@
 
 ![Website seção de capa](assets/images/capa.png)
 
-Um site bilíngue de apresentação acadêmica para *A Difusão do Poder na Economia Política Internacional*, artigo de 2018 de Barbara Calderon (UFSC, Brasil).
+Um site bilíngue de apresentação acadêmica para *Rede TOR e Atores Não-estatais: uma análise de difusão de poder em três dimensões*, dissertação de 2018 de Barbara Calderon (UFSC, Brasil).
 
 [🇬🇧 Read in English](README.md)
 
