@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Diffusion of Power — Barbara Calderon</title>
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/images/favicon-180.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon-180.png?v=4">
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -400,18 +402,23 @@
     'nav.link.author':     'section-author',
   };
 
+  const sections = Object.values(NAV_MAP).map(id => document.getElementById(id));
+  const navLinks = document.querySelectorAll('.nav-link');
+
   document.querySelectorAll('.nav-link').forEach(link => {
     const key = link.getAttribute('data-i18n');
     const targetId = NAV_MAP[key];
     if (!targetId) return;
     link.style.cursor = 'pointer';
     link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
       document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
-  const sections = Object.values(NAV_MAP).map(id => document.getElementById(id));
-  const navLinks = document.querySelectorAll('.nav-link');
+  // rootMargin creates a trigger zone in the top 30% of the viewport so that
+  // tall sections (which can never reach threshold: 0.3) still fire correctly.
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -419,7 +426,7 @@
       if (idx === -1) return;
       navLinks.forEach((l, i) => l.classList.toggle('active', i === idx));
     });
-  }, { threshold: 0.3 });
+  }, { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
   sections.forEach(s => s && observer.observe(s));
 
   // Hamburger toggle
